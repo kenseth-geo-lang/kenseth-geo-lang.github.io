@@ -527,54 +527,19 @@
             margin-bottom: 16px;
         }
 
-        /* Interactive Project Showcase */
-        .showcase-shell {
+        /* Independent Project Cards */
+        .projects-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .project-card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            overflow: hidden;
-        }
-
-        .project-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 18px 24px;
-            background: var(--bg-subtle);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .tab-btn {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 8px 14px;
-            border-radius: var(--radius-sm);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .tab-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .tab-btn.active {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-        }
-
-        .project-panel {
-            display: none;
             padding: 28px;
-        }
-
-        .project-panel.active {
-            display: block;
+            box-shadow: var(--shadow-md);
         }
 
         .project-meta-bar {
@@ -587,7 +552,7 @@
         }
 
         .project-meta-text {
-            max-width: 740px;
+            max-width: 760px;
         }
 
         .project-meta-text h3 {
@@ -817,8 +782,9 @@
             .hero-content h1 {
                 font-size: 1.85rem;
             }
-            .services-banner {
-                padding: 28px 20px;
+            .services-banner,
+            .project-card {
+                padding: 24px 18px;
             }
             .map-frame iframe {
                 height: 520px;
@@ -1027,28 +993,17 @@
             </div>
         </section>
 
-        <!-- Interactive Cartographic Showcase -->
+        <!-- Independent Cartographic Showcase (All 7 Projects Displayed Automatically) -->
         <section id="projects">
             <div class="section-header">
                 <span class="section-tag">Selected Works</span>
                 <h2>Operational Cartographic Project Showcase</h2>
-                <p>Select any project below to inspect the full cartographic layout and spatial analysis directly in the map viewer.</p>
+                <p>All seven cartographic maps are displayed independently below with direct PDF links and embedded map viewers.</p>
             </div>
 
-            <div class="showcase-shell">
-                <!-- Project Selector Tabs -->
-                <div class="project-tabs" role="tablist">
-                    <button type="button" class="tab-btn active" onclick="openProject(event, 'proj-1')">I. Samburu Schools</button>
-                    <button type="button" class="tab-btn" onclick="openProject(event, 'proj-2')">II. Samburu Population</button>
-                    <button type="button" class="tab-btn" onclick="openProject(event, 'proj-3')">III. Dandora Boundary</button>
-                    <button type="button" class="tab-btn" onclick="openProject(event, 'proj-4')">IV. Dandora Health</button>
-                    <button type="button" class="tab-btn" onclick="openProject(event, 'proj-5')">V. Seme Sub-County</button>
-                    <button type="button" class="tab-btn" onclick="openProject(event, 'proj-6')">VI. ASALs Classification</button>
-                    <button type="button" class="tab-btn" onclick="openProject(event, 'proj-7')">VII. PLS Counties</button>
-                </div>
-
+            <div class="projects-stack">
                 <!-- Project I -->
-                <div id="proj-1" class="project-panel active">
+                <div class="project-card">
                     <div class="project-meta-bar">
                         <div class="project-meta-text">
                             <h3>Project I: Samburu County Educational Institutions Distribution</h3>
@@ -1062,7 +1017,7 @@
                 </div>
 
                 <!-- Project II -->
-                <div id="proj-2" class="project-panel">
+                <div class="project-card">
                     <div class="project-meta-bar">
                         <div class="project-meta-text">
                             <h3>Project II: Samburu County Population Hotspots Analysis</h3>
@@ -1076,7 +1031,7 @@
                 </div>
 
                 <!-- Project III -->
-                <div id="proj-3" class="project-panel">
+                <div class="project-card">
                     <div class="project-meta-bar">
                         <div class="project-meta-text">
                             <h3>Project III: Dandora Ward Urban Boundary & Environmental Spatial Analysis</h3>
@@ -1090,7 +1045,7 @@
                 </div>
 
                 <!-- Project IV -->
-                <div id="proj-4" class="project-panel">
+                <div class="project-card">
                     <div class="project-meta-bar">
                         <div class="project-meta-text">
                             <h3>Project IV: Dandora Health Facilities Distribution & Accessibility Analysis</h3>
@@ -1104,7 +1059,7 @@
                 </div>
 
                 <!-- Project V -->
-                <div id="proj-5" class="project-panel">
+                <div class="project-card">
                     <div class="project-meta-bar">
                         <div class="project-meta-text">
                             <h3>Project V: Seme Sub-County Administrative & Spatial Assessment</h3>
@@ -1118,7 +1073,7 @@
                 </div>
 
                 <!-- Project VI -->
-                <div id="proj-6" class="project-panel">
+                <div class="project-card">
                     <div class="project-meta-bar">
                         <div class="project-meta-text">
                             <h3>Project VI: ASALs Classification & Regional Clarification</h3>
@@ -1132,7 +1087,7 @@
                 </div>
 
                 <!-- Project VII -->
-                <div id="proj-7" class="project-panel">
+                <div class="project-card">
                     <div class="project-meta-bar">
                         <div class="project-meta-text">
                             <h3>Project VII: Pastoral Leadership Summit (PLS) Counties Spatial Map</h3>
@@ -1277,19 +1232,8 @@
         &copy; 2026 Kenseth Geospatial & GIS Solutions. All Rights Reserved.
     </footer>
 
-    <!-- Interactive Tabs & Client Reviews Script -->
+    <!-- Client Reviews Script -->
     <script>
-        function openProject(evt, projectId) {
-            const panels = document.querySelectorAll('.project-panel');
-            panels.forEach(panel => panel.classList.remove('active'));
-
-            const tabs = document.querySelectorAll('.tab-btn');
-            tabs.forEach(tab => tab.classList.remove('active'));
-
-            document.getElementById(projectId).classList.add('active');
-            evt.currentTarget.classList.add('active');
-        }
-
         document.getElementById('commentForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
